@@ -19,6 +19,7 @@ def page(file, title, desc, body, script=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="color-scheme" content="light">
 <meta name="description" content="{desc}">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="style.css">
@@ -34,14 +35,36 @@ def page(file, title, desc, body, script=False):
 </html>
 """)
 
-rows = "".join(f'<li><a href="{f}"><h2>{t}</h2><p>{d}</p><span>Open tool</span></a></li>' for f, t, d in TOOLS)
+ART = {
+"repair-or-replace": """<rect x="92" y="28" width="136" height="146" rx="14" fill="#fff" stroke="#17324d" stroke-width="5"/><path d="M92 62h136" stroke="#17324d" stroke-width="5"/><circle cx="114" cy="45" r="6" fill="#ff7a59"/><circle cx="134" cy="45" r="6" fill="#ffc933"/><circle cx="160" cy="117" r="40" fill="#bfe3ff" stroke="#17324d" stroke-width="5"/><g class="spin"><path d="M137 117a23 23 0 0 1 23-23M183 117a23 23 0 0 1-23 23" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/></g><g class="nudge"><path d="M236 150l34-34a19 19 0 0 0 22-25l-12 12-12-3-3-12 12-12a19 19 0 0 0-25 22l-34 34a10 10 0 0 0 18 18z" fill="#ff7a59" stroke="#17324d" stroke-width="4" stroke-linejoin="round"/></g>""",
+"warranty": """<rect x="68" y="40" width="148" height="132" rx="14" fill="#fff" stroke="#17324d" stroke-width="5"/><path d="M68 76h148" stroke="#17324d" stroke-width="5"/><path d="M102 28v24M182 28v24" stroke="#17324d" stroke-width="8" stroke-linecap="round"/><g fill="#cfd9e4"><rect x="88" y="94" width="22" height="18" rx="4"/><rect x="130" y="94" width="22" height="18" rx="4"/><rect x="172" y="94" width="22" height="18" rx="4"/><rect x="88" y="130" width="22" height="18" rx="4"/></g><rect x="130" y="130" width="22" height="18" rx="4" fill="#ff7a59"/><g class="nudge"><path d="M232 82l40 15v31c0 28-18 44-40 53-22-9-40-25-40-53V97z" fill="#2fbf8f" stroke="#17324d" stroke-width="5" stroke-linejoin="round"/><path d="M214 129l13 13 24-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>""",
+"electricity-cost": """<rect x="62" y="36" width="126" height="138" rx="16" fill="#fff" stroke="#17324d" stroke-width="5"/><rect x="80" y="56" width="90" height="38" rx="7" fill="#17324d"/><g fill="#ffc933"><rect x="90" y="66" width="12" height="18" rx="2"/><rect x="108" y="66" width="12" height="18" rx="2"/><rect x="126" y="66" width="12" height="18" rx="2"/><rect class="blink" x="144" y="66" width="12" height="18" rx="2"/></g><circle cx="125" cy="134" r="22" fill="#bfe3ff" stroke="#17324d" stroke-width="4"/><g class="spin"><path d="M125 116v36M107 134h36" stroke="#1d4ed8" stroke-width="4"/></g><g class="nudge"><circle cx="244" cy="94" r="38" fill="#ffc933" stroke="#17324d" stroke-width="5"/><rect x="228" y="130" width="32" height="30" rx="6" fill="#cfd9e4" stroke="#17324d" stroke-width="5"/><path d="M248 70l-18 28h14l-6 22 20-30h-14z" fill="#fff" stroke="#17324d" stroke-width="3" stroke-linejoin="round"/></g>""",
+}
+STEPS = {
+"repair-or-replace": ("Is the repair worth it?", ["Enter the repair quote and the price of a new one", "Guess how long each will last", "See which costs less per year"]),
+"warranty": ("Are you still covered?", ["Enter the purchase date", "Add the warranty length in months", "See the end date and days left"]),
+"electricity-cost": ("What does it add to the bill?", ["Enter the watts from the label", "Add hours, days and your unit price", "See units and rupees a month"]),
+}
+
+def art(slug):
+    # A photo in images/<tool>.jpg replaces the drawing.
+    if Path(f"images/{slug}.jpg").exists():
+        return f'<img src="images/{slug}.jpg" alt="" loading="lazy">'
+    return f'<svg viewBox="0 0 360 200" aria-hidden="true">{ART[slug]}</svg>'
+
+cards = ""
+for f, t, d in TOOLS:
+    slug = f[:-5]; q, steps = STEPS[slug]
+    items = "".join(f"<li>{x}</li>" for x in steps)
+    cards += f'<li class="card {slug}"><a href="{f}"><div class="art">{art(slug)}</div><div class="body"><h2>{t}</h2><p>{d}</p><span class="go">Open tool</span></div><div class="peek"><strong>{q}</strong><ol>{items}</ol><span class="go">Open tool</span></div></a></li>'
+
 page("index.html", f"{NAME}: free tools for everyday decisions",
      "Free tools for repair, warranty and electricity cost decisions. No sign-up.",
 f"""<section class="intro">
 <h1>Work it out before you pay</h1>
 <p>Quick, free tools for household money decisions. No sign-up, and what you type stays on your device.</p>
 </section>
-<ul class="tools">{rows}</ul>""")
+<ul class="cards">{cards}</ul>""")
 
 def field(id, label, hint="", type="number", extra='min="0" step="any" inputmode="decimal"'):
     h = f'<small id="{id}-h">{hint}</small>' if hint else ""
