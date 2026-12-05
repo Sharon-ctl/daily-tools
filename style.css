@@ -50,3 +50,4 @@ dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .text{padding-top:clamp(28px,5vw,56px)}
 .text h2{margin-top:28px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding-block:12px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}

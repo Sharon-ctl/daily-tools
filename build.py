@@ -29,7 +29,7 @@ def page(file, title, desc, body, script=False):
 <main id="main" class="wrap">
 {body}
 </main>
-<footer><div class="wrap bar"><span>{NAME}: free tools for everyday decisions.</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Report a problem</a></span></div></footer>{js}
+<footer><div class="wrap bar"><span>{NAME}: free tools for everyday decisions.</span><span><a href="privacy.html">Privacy</a> <a href="contact.html">Report a problem</a></span></div></footer>{js}
 </body>
 </html>
 """)
