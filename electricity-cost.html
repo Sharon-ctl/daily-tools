@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance electricity cost | Daily Tools</title>
+<meta name="description" content="Estimate the units and rupees an appliance adds each month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E" alt="" width="28" height="28">Daily Tools</a><nav aria-label="Main"><a href="index.html">Tools</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="intro"><h1>Appliance electricity cost</h1><p>Estimate the units and rupees an appliance adds each month.</p></section>
+<div class="calc">
+<form data-tool="electricity-cost" novalidate><div class="field"><label for="watts">Power rating (watts)</label><input id="watts" name="watts" type="number" min="0" step="any" inputmode="decimal" required aria-describedby="watts-h"><small id="watts-h">Printed on the label or in the manual.</small></div><div class="field"><label for="count">How many of this appliance</label><input id="count" name="count" type="number" min="1" step="1" inputmode="numeric" required></div><div class="field"><label for="hours">Hours used per day</label><input id="hours" name="hours" type="number" min="0" max="24" step="any" inputmode="decimal" required></div><div class="field"><label for="days">Days used per month</label><input id="days" name="days" type="number" min="0" max="31" step="1" inputmode="numeric" required></div><div class="field"><label for="rate">Price per unit (₹ per kWh)</label><input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" required aria-describedby="rate-h"><small id="rate-h">Use the rate that applies to you, from your bill.</small></div><button type="reset">Clear</button></form>
+<section class="result" aria-live="polite" data-empty="Fill in all five boxes to estimate the cost."><p>Fill in all five boxes to estimate the cost.</p></section>
+</div>
+<noscript><p>This tool needs JavaScript turned on.</p></noscript>
+<section class="notes"><h2>How this works</h2>
+<p>Units = watts × number × hours × days ÷ 1000. Cost = units × your price per unit.</p>
+<p>Fridges and air conditioners switch their compressors on and off or change speed, so the label rating can overstate what they use. Slab rates, fixed charges and taxes are not included.</p></section>
+</main>
+<footer><div class="wrap bar"><span>Daily Tools: free tools for everyday decisions.</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Report a problem</a></span></div></footer>
+<script src="tools.js"></script>
+</body>
+</html>

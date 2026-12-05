@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair or replace | Daily Tools</title>
+<meta name="description" content="Compare a repair quote with the price of buying new, per year of use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E" alt="" width="28" height="28">Daily Tools</a><nav aria-label="Main"><a href="index.html">Tools</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="intro"><h1>Repair or replace</h1><p>Compare a repair quote with the price of buying new, per year of use.</p></section>
+<div class="calc">
+<form data-tool="repair-or-replace" novalidate><div class="field"><label for="quote">Repair quote (₹)</label><input id="quote" name="quote" type="number" min="0" step="any" inputmode="decimal" required></div><div class="field"><label for="after">Years you expect it to last after repair</label><input id="after" name="after" type="number" min="0" step="any" inputmode="decimal" required aria-describedby="after-h"><small id="after-h">Ask the technician for an honest guess.</small></div><div class="field"><label for="price">Price of a new one (₹)</label><input id="price" name="price" type="number" min="0" step="any" inputmode="decimal" required aria-describedby="price-h"><small id="price-h">Include delivery and installation.</small></div><div class="field"><label for="life">Years you expect a new one to last</label><input id="life" name="life" type="number" min="0" step="any" inputmode="decimal" required></div><button type="reset">Clear</button></form>
+<section class="result" aria-live="polite" data-empty="Fill in all four boxes to compare."><p>Fill in all four boxes to compare.</p></section>
+</div>
+<noscript><p>This tool needs JavaScript turned on.</p></noscript>
+<section class="notes"><h2>How this works</h2>
+<p>Each cost is divided by the years of use you expect from it. If the two yearly figures are within 10% of each other, it is called a close call.</p>
+<p>It leaves out resale value, running costs and the chance of another fault. Check first whether the repair is covered by warranty.</p></section>
+</main>
+<footer><div class="wrap bar"><span>Daily Tools: free tools for everyday decisions.</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Report a problem</a></span></div></footer>
+<script src="tools.js"></script>
+</body>
+</html>
